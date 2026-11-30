@@ -263,19 +263,23 @@ if __name__ == '__main__':
     # Order of saving data
     metrics = ['aoii_avg', 'aoii_99', 'aoii_999', 'mse_avg', 'mse_99', 'mse_999']
 
-    # Schedulers dictionary
-    sched_dict = {'MAFMAF': (0, 2), 'MAFCRA': (0, 1),
-                  'FSAMAF': (1, 2), 'FSACRA': (1, 1),
-                  'AFSAMAF': (2, 2), 'AFSACRA': (2, 1),
-                  'MAFPPS': (0, 0), 'FSAPPS': (1, 0), 'AFSAPPS': (2, 0),
-                  'PPSMAF': (3, 2), 'PPSCRA': (3, 1)}  # , 'PPSPPS': (3, 0)}
+    # Schedulers dictionary (only the one giving decent results with erasure 0)
+    sched_dict = {'PPSPPS': (3, 0),
+                  'MAFMAF': (0, 2), # 'MAFCRA': (0, 1),
+                  'FSAMAF': (1, 2),
+                  'FSACRA': (1, 1),
+                  'AFSAMAF': (2, 2)} #'AFSACRA': (2, 1),
+                  # 'MAFPPS': (0, 0), 'FSAPPS': (1, 0), 'AFSAPPS': (2, 0),
+                  # 'PPSMAF': (3, 2), 'PPSCRA': (3, 1)}  # , 'PPSPPS': (3, 0)}
+
+    bler_target = 0.05  # cmn.BLER_TARGET
 
     # Start cases
     for schedulers in list(sched_dict.keys()):
         push_type, pull_type = sched_dict[schedulers]
 
         # Check if files exist and load it if there
-        prefix = f"coexistence_benchmark_realistic_kalman_" + schedulers
+        prefix = f"coexistence_benchmark_realistic_kalman_" + schedulers + f"_bler{int(bler_target * 100)}"
         data = (metrics, P_vec)
         outcomes, filename = cmn.check_data(data, prefix, coexistence_folder, overwrite_flag=overwrite)
 
