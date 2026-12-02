@@ -295,7 +295,7 @@ if __name__ == '__main__':
                         cmn.aoii_hbins, cmn.mse_hbins, cmn.mse_maxval, cmn.T, cmn.R, cmn.N, cmn.max_age, anomaly_rate,
                         cmn.SIGMA, aoii_thr, mse_thr,
                         cmn.C, cmn.D, cmn.F, cmn.F, cmn.H, cmn.sigma_w, cmn.sigma_v, cmn.sigma_w_hat,
-                        cmn.sigma_v_hat, manager, P, cmn.ETA, cmn.BLER_TARGET, debug)
+                        cmn.sigma_v_hat, manager, P, cmn.ETA, bler_target, debug)
 
                 start_time = time.time()
                 if parallel:
