@@ -229,7 +229,7 @@ if __name__ == '__main__':
     mse_thr_vec = [5]
     anomaly_rate = 0.03
     manager_names = ['RSM', 'SSM']
-    bler_target = 0.05  # cmn.BLER_TARGET
+    bler_target = 0.1  # cmn.BLER_TARGET
 
     # Order of saving data
     metrics = ['aoii_avg', 'aoii_99', 'aoii_999', 'mse_avg', 'mse_99', 'mse_999']
