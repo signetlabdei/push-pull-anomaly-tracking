@@ -226,9 +226,10 @@ if __name__ == '__main__':
     min_P = 5
     managers = np.array([1, 2])
     aoii_thr = 3
-    mse_thr_vec = [5, 10, 20]
+    mse_thr_vec = [5]
     anomaly_rate = 0.03
     manager_names = ['RSM', 'SSM']
+    bler_target = 0.05  # cmn.BLER_TARGET
 
     # Order of saving data
     metrics = ['aoii_avg', 'aoii_99', 'aoii_999', 'mse_avg', 'mse_99', 'mse_999']
@@ -238,7 +239,7 @@ if __name__ == '__main__':
 
         # Start cases
         # Check if files exist and load it if there
-        prefix = f"coexistence_manager_realistic_kalman_thr{mse_thr:02d}"
+        prefix = f"coexistence_manager_realistic_kalman_thr{mse_thr:02d}_bler{int(bler_target * 100)}"
         data = (metrics, manager_names)
         outcomes, filename = cmn.check_data(data, prefix, coexistence_folder, overwrite_flag=overwrite)
 
@@ -253,7 +254,7 @@ if __name__ == '__main__':
 
                 args = (cmn.aoii_hbins, cmn.mse_hbins, cmn.mse_maxval, cmn.T, cmn.R, cmn.N, cmn.max_age, anomaly_rate, cmn.SIGMA, aoii_thr, mse_thr,
                         cmn.C, cmn.D, cmn.F, cmn.F, cmn.H, cmn.sigma_w, cmn.sigma_v, cmn.sigma_w_hat,
-                        cmn.sigma_v_hat, manager, min_P, cmn.ETA, cmn.BLER_TARGET, debug)
+                        cmn.sigma_v_hat, manager, min_P, cmn.ETA, bler_target, debug)
 
                 start_time = time.time()
                 if parallel:

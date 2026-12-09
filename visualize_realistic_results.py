@@ -4,8 +4,6 @@ import common as cmn
 import os
 import matplotlib.pyplot as plt
 
-import pull_misspec_analysis_kalman
-
 cmn.latex_look(plt)
 
 # Pull folder
